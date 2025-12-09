@@ -1,0 +1,20 @@
+# ocr
+# mineru  # installer depuis github
+# paddleocr  # alternative
+# huggingface-hub et compagnie
+
+# embeddings
+sentence-transformers
+numpy
+
+# vector db
+pymilvus
+
+# llm/rag
+langchain
+langchain-community
+
+# utils
+pillow
+pdf2image
+

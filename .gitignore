@@ -3,6 +3,19 @@
 ocr-bench/docling
 ocr-bench/pdfs/pdfs-output
 
+# os
+.DS_Store
+Thumbs.db
+
+# docker
+docker-compose.override.yml
+
+# node (frontend)
+node_modules/
+.next/
+out/
+
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]

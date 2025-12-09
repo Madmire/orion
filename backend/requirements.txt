@@ -1,0 +1,27 @@
+# versions à specifier plus tard
+
+# api
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+
+# database
+sqlalchemy
+psycopg2-binary
+alembic
+
+# auth
+python-jose[cryptography]
+passlib[bcrypt]
+python-multipart
+
+# async tasks
+celery
+redis
+
+# whatsapp
+twilio
+
+# utils
+httpx
