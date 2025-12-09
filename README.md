@@ -28,7 +28,6 @@ orion/
 ```
 
 ## Setup
-
 ```bash
 # copier le fichier env
 cp env.example .env
@@ -40,13 +39,8 @@ docker-compose up -d
 ```
 
 ## Dev
-
 ```bash
 cd backend
 pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
-
-## Equipe
-
-Projet CarrOpps - Burkina Faso
