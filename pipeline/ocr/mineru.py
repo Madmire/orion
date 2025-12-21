@@ -2,11 +2,12 @@
 backend ocr utilisant mineru.
 meilleur pour les docs de type 1 (reponses explicites sur la meme page).
 """
-
 from pathlib import Path
+import tempfile
 from typing import List, Dict, Any
+from mineru.cli.common import do_parse, read_fn
 
-from pipeline.ocr.base import BaseOCR
+from ocr.base import BaseOCR
 
 
 class MinerUOCR(BaseOCR):
@@ -17,6 +18,37 @@ class MinerUOCR(BaseOCR):
         # todo: initialiser mineru
     
     def extract(self, file_path: Path) -> Dict[str, Any]:
-        """extrait le texte avec mineru."""
-        # todo: implementer
-        return {"text": "", "metadata": {}}
+
+
+         with tempfile.TemporaryDirectory() as tmp_dir:
+            tmp_path = Path(tmp_dir)
+            try:
+                    
+                do_parse(
+                    output_dir=str(tmp_path),
+                    pdf_file_names=[file_path.stem],
+                    pdf_bytes_list=[read_fn(file_path)],
+                    p_lang_list=["latin"],
+                    backend="pipeline",
+                    f_dump_md=True
+                )
+                md_file = tmp_path / file_path.stem / "auto" / f"{file_path.stem}.md"
+    
+                if md_file.exists():
+                    text_content = md_file.read_text(encoding="utf-8") if md_file.exists() else ""
+                 
+                    return {
+                        "text": text_content,
+                        "metadata": {}
+                    }
+    
+                return {"error": "MinerU markdown non généré"}
+
+            except Exception as e:
+                # Toujours retourner un dictionnaire structuré en cas d'erreur
+                return {
+                    "error": f"error lors de l'extraction ocr du fichier {file_path.name} : {e}"
+                }
+            
+
+mineru_ocr = MinerUOCR()
