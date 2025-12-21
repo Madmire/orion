@@ -28,10 +28,19 @@ class MinerUOCR(BaseOCR):
                     output_dir=str(tmp_path),
                     pdf_file_names=[file_path.stem],
                     pdf_bytes_list=[read_fn(file_path)],
-                    p_lang_list=["latin"],
-                    backend="pipeline",
-                    f_dump_md=True
+                    p_lang_list=["latin"], # doit etre enlever pour pipeline = "vlm" 
+                    backend="pipeline", 
+                    parse_method="auto",
+                    f_dump_md=True,
+                    f_dump_middle_json=False,
+                    f_dump_model_output=False,
+                    f_dump_orig_pdf=False,
+                    f_dump_content_list=False,
                 )
+                """
+                En production ou sur un GPU local, mettre pipeline="vlm" pour utiliser le modèle vision-langage qui offre de meilleures performances.
+                Et enlever p_lang_list car non supporté par ce pipeline.
+                """
                 md_file = tmp_path / file_path.stem / "auto" / f"{file_path.stem}.md"
     
                 if md_file.exists():
