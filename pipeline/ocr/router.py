@@ -46,9 +46,8 @@ def process_document(pdf_path: Path, doc_type: int):
         result = {"error": "doc_type inconnu"}
         model_used = "unknown"
     
-    # S'assurer que result est bien un dictionnaire avant d'ajouter des métadonnées
     if not isinstance(result, dict):
-        result = {"output": result}
+        result = {"text": result}
     
     result["metadata"]={
         "model_used": model_used,

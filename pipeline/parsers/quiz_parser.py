@@ -86,7 +86,6 @@ class QuizParser:
             quiz_dict = self.clean_and_load_json(llm_response)
     
             # 3. Valider et créer l'objet Pydantic
-            # C'est ici que la validation a lieu.
             parsed_quiz = ParsedQuestion(**quiz_dict)
     
             return parsed_quiz
@@ -109,7 +108,7 @@ class QuizParser:
         """
         
         try:
-            # La méthode parse retourne maintenant un seul objet validé ou None
+            
             extracted_quiz = self.parse(content)
     
             if not extracted_quiz:

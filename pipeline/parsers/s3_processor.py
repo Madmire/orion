@@ -51,7 +51,6 @@ class S3BatchProcessor:
 
             
             # 2. Création et Téléchargement vers un fichier temporaire
-            # On utilise le suffixe basé sur le file_type si possible
             suffix = f".{file_type.lower()}" if file_type != 'INCONNU' else ""
             
             with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp_file:
@@ -113,7 +112,6 @@ class S3BatchProcessor:
                         self._process_single_file(obj['Key'])
                         compteur += 1
                     else:
-                        # Souvent, la clé du bucket elle-même (ex: 'dossier/')
                         print(f"   [INFO] Objet ignoré (taille nulle) : {obj['Key']}")
                         
             if compteur == 0:
@@ -129,11 +127,9 @@ class S3BatchProcessor:
         """
         Upload un fichier sur S3 avec des métadonnées personnalisées.
         """
-        # Initialisation du client S3
     
         try:
             # Définition des métadonnées personnalisées
-            # Note : AWS ajoute automatiquement le préfixe 'x-amz-meta-' à ces clés
             metadata = {
                 'doc_type': doc_type,
             }

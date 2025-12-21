@@ -120,7 +120,6 @@ class LLMPipeline:
         """
         try:
             if isinstance(content, dict):
-            # Idem pour Gemini : sérialisation robuste des dicts
                 content_str = json.dumps(content, ensure_ascii=False, indent=2, default=str)
             else:
                 content_str = str(content)
@@ -135,5 +134,4 @@ class LLMPipeline:
             raise ValueError(f"Error calling Gemini API: {e}")
 
 
-# Initialisation avec les nouveaux paramètres
 llm_pipeline = LLMPipeline(groq_api_key=setting.GROK_API_KEY, gemini_api_key=setting.GOOGLE_API_KEY)
