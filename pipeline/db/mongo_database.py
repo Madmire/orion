@@ -35,13 +35,19 @@ class DatabaseConnection:
                 print("MongoDB connection closed")
                 self.client = None
 
-    def store_data(self, collection_name: str, data: dict):
+    def store_data(self, collection_name: str, data: dict, validate: bool = True):
         """Fonction utilitaire pour stocker des données (séparée de l'extraction)."""
         with self.get_db() as db:
             collection = db[collection_name]
             document = data.copy()
-            result = collection.insert_one(document)
-            print(f"Document inserted with ID: {result.inserted_id}")
+            # Ajoute verify: false à l'ensemble du document avant l'insertion
+            if validate:
+                document['verify'] = False
+                result = collection.insert_one(document)
+                print(f"Document inserted with ID: {result.inserted_id}")
+            else:
+                result = collection.insert_many(document)
+                print(f"Documents inserted with IDs: {result.inserted_ids}")
 
 
 db_connection = DatabaseConnection(uri=setting.mongo_url, db_name=setting.db_name)

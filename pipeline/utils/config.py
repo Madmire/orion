@@ -25,5 +25,8 @@ class Settings(BaseSettings):
     # HUGGING FACE
     hf_token: str = os.getenv("HF_TOKEN")
 
+    # TAVILY
+    TAVILY_API_KEY: str = os.getenv("TAVILY_API_KEY")
+
 
 setting = Settings()
