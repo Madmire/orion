@@ -58,10 +58,15 @@ class VectorStore:
         self.collection_name = collection_name
         self.embedding_dim = embedding_dim
 
-        connections.connect(alias="default", host=host, port=port)
-        logger.info(f"Connecté à Milvus {host}:{port}")
-
-        self._ensure_collection()
+        self.connected = False
+        try:
+            connections.connect(alias="default", host=host, port=port)
+            logger.info(f"Connecté à Milvus {host}:{port}")
+            self.connected = True
+            self._ensure_collection()
+        except Exception as e:
+            logger.warning(f"Impossible de se connecter à Milvus ({host}:{port}) : {e}")
+            logger.warning("Le VectorStore fonctionnera en mode dégradé (pas de RAG).")
 
     # ------------------------------------------------------------------
     # Collection & Index
@@ -120,6 +125,9 @@ class VectorStore:
         difficulties: List[str],
         metadatas: Optional[List[Dict[str, Any]]] = None,
     ):
+        if not self.connected:
+            logger.error("Insertion impossible : pas de connexion Milvus.")
+            return
         n = len(texts)
         assert n == len(embeddings) == len(subjects) == len(difficulties)
 
@@ -181,6 +189,9 @@ class VectorStore:
         expr: Optional[str] = None,
         score_threshold: float = 0.75,
     ) -> List[Dict[str, Any]]:
+        if not self.connected:
+            logger.warning("Recherche annulée : pas de connexion Milvus.")
+            return []
 
         collection = Collection(self.collection_name)
         collection.load()

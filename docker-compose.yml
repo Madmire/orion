@@ -48,6 +48,7 @@ services:
 
   milvus:
     image: milvusdb/milvus:v2.4.0
+    command: [ "milvus", "run", "standalone" ]
     ports:
       - "19530:19530"
     environment:
@@ -74,4 +75,5 @@ services:
 
 volumes:
   postgres_data:
+
 

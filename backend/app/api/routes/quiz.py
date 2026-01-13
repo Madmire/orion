@@ -34,6 +34,7 @@ async def get_test_blanc(db: Session = Depends(get_db)):
 @router.get("/search")
 async def search_questions(query: str, db: Session = Depends(get_db)):
     """recherche semantique de questions via rag."""
-    # todo: implementer avec le module rag
-    return {"message": f"search for: {query}"}
+    from app.services.rag import rag_service
+    results = rag_service.search_questions(query=query)
+    return {"results": results, "count": len(results)}
 

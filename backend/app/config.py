@@ -16,6 +16,10 @@ class Settings(BaseSettings):
     
     # database
     database_url: str = "postgresql://user:password@localhost:5432/orion"
+    postgres_user: str = "orion"
+    postgres_password: str = "orion"
+    postgres_db: str = "orion"
+    mongo_url: str = ""
     
     # redis
     redis_url: str = "redis://localhost:6379/0"
@@ -37,11 +41,13 @@ class Settings(BaseSettings):
     # llm
     openai_api_key: str = ""
     gemini_api_key: str = ""
+    google_api_key: str = ""
     grok_api_key: str = ""
     
     class Config:
         env_file = ".env"
         env_file_encoding = "utf-8"
+        extra = "ignore"
 
 
 @lru_cache
